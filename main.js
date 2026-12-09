@@ -29,7 +29,6 @@
     { id: "W8y7UT9-s-F", f: "vert", cat: "realestate", dur: "1:01", en: "Resort aerial reel", ar: "ريل جوي لمنتجع" },
     { id: "BiZL_nWMPWC", f: "vert", cat: "realestate", dur: "0:46", en: "Pool-side living", ar: "حياة بجوار المسبح" },
     { id: "85GWAWrQm_W", f: "vert", cat: "realestate", dur: "0:37", en: "Animated master plan", ar: "ماستر بلان متحرك" },
-    { id: "EdMKUHgL-2e", f: "vert", cat: "motion", dur: "0:23", en: "Rental yield explainer", ar: "شرح العائد الإيجاري" },
     { id: "JcYqzVIkP3L", f: "vert", cat: "realestate", dur: "0:30", en: "On-site walkthrough", ar: "جولة في الموقع" }
   ];
   const FEATURED = { id: "LWhZSPPBrBi", f: "land", ratio: "16/9", cat: "all", en: "Featured edit", ar: "مونتاج مميز" };
