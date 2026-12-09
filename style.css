@@ -189,6 +189,8 @@ html[dir="rtl"] .arrow svg{transform:scaleX(-1)}
 .card--pre{opacity:0;transform:translateY(50px) scale(.96)}
 .card--land{aspect-ratio:4/3}
 .card--vert{aspect-ratio:9/16}
+.card__thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .card__thumb{transform:scale(1.05)}
 .card iframe{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border:0;pointer-events:none}
 .card__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,10,31,0) 45%,rgba(3,10,31,.92));z-index:1;transition:background .4s}
 .card:hover .card__shade{background:linear-gradient(180deg,rgba(22,86,255,.15) 0%,rgba(3,10,31,.92))}

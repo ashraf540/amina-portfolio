@@ -5,6 +5,9 @@
   const EMBED = id => `https://www-ccv.adobe.io/v1/player/ccv/${id}/embed?api_key=behance1&bgcolor=%23061438`;
 
   // Videos from Amina's Behance portfolio
+  // Optional thumbnail: add  thumb: "file.jpg"  to any video and put the image in the /thumbs folder
+  // (a full https:// link also works). No thumb, or the image fails to load -> the video preview shows instead.
+  const THUMB_DIR = "thumbs/";
   const VIDEOS = [
     // newest reels (from "My Portfolio Video Editor" on Behance) — shown first
     { id: "4TXvg6CNh-n", f: "vert", cat: "food", dur: "0:10", en: "Sauce brand ad", ar: "إعلان صوص" },
@@ -48,7 +51,9 @@
   const playSvg = '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   function cardHTML(v) {
     return `<article class="card card--${v.f}"${v.ratio ? ` style="aspect-ratio:${v.ratio}"` : ""} data-id="${v.id}" data-cat="${v.cat}" data-cursor="play" tabindex="0">
-      <iframe tabindex="-1" data-src="${EMBED(v.id)}" title="${v.en}" aria-hidden="true"></iframe>
+      ${v.thumb
+        ? `<img class="card__thumb" src="${/^https?:/.test(v.thumb) ? v.thumb : THUMB_DIR + v.thumb}" alt="" loading="lazy" decoding="async">`
+        : `<iframe tabindex="-1" data-src="${EMBED(v.id)}" title="${v.en}" aria-hidden="true"></iframe>`}
       <div class="card__shade"></div>
       <span class="card__dur">${v.dur}</span>
       <span class="play-btn">${playSvg}</span>
@@ -64,7 +69,19 @@
     if (f) { f.src = f.dataset.src; f.removeAttribute("data-src"); }
     lazyIO.unobserve(e.target);
   }), { rootMargin: "300px 0px" }) : null;
-  document.querySelectorAll(".card").forEach(c => lazyIO ? lazyIO.observe(c) : (c.querySelector("iframe").src = c.querySelector("iframe").dataset.src));
+  const watch = c => { if (!c.querySelector("iframe[data-src]")) return; lazyIO ? lazyIO.observe(c) : (c.querySelector("iframe").src = c.querySelector("iframe").dataset.src); };
+  document.querySelectorAll(".card").forEach(watch);
+
+  // thumbnail missing or broken -> fall back to the live video preview
+  document.querySelectorAll(".card__thumb").forEach(img => {
+    const fallback = () => {
+      const c = img.closest(".card");
+      img.insertAdjacentHTML("afterend", `<iframe tabindex="-1" data-src="${EMBED(c.dataset.id)}" title="" aria-hidden="true"></iframe>`);
+      img.remove();
+      watch(c);
+    };
+    if (img.complete && !img.naturalWidth) fallback(); else img.addEventListener("error", fallback, { once: true });
+  });
 
   const toolHTML = ([ab, nm, c]) => `<div class="tool reveal" style="--c:${c}"><i>${ab}</i>${nm}</div>`;
   $("#toolsSoft").innerHTML = TOOLS_SOFT.map(toolHTML).join("");
