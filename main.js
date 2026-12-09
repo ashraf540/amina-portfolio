@@ -20,10 +20,7 @@
     { id: "5VUDjjDDDAP", f: "vert", ratio: "3/4", cat: "news", dur: "0:36", en: "News explainer", ar: "فيديو إخباري" },
     { id: "56i-SZZyJrw", f: "vert", cat: "motion", dur: "0:35", en: "Heritage motion graphic", ar: "موشن جرافيك تراثي" },
     // earlier work
-    { id: "9wtdDxh_qfX", f: "vert", cat: "medical", dur: "0:23", en: "Dental smile makeover", ar: "تجميل ابتسامة الأسنان" },
-    { id: "EEN3YExWCXw", f: "vert", cat: "medical", dur: "0:19", en: "Aesthetic clinic ad", ar: "إعلان عيادة تجميل" },
     { id: "HKPRTAKoGTX", f: "vert", cat: "realestate", dur: "0:26", en: "Beach resort teaser", ar: "تيزر منتجع شاطئي" },
-    { id: "5XxB9Lfpqkp", f: "vert", cat: "realestate", dur: "0:15", en: "Luxury villas", ar: "فلل فاخرة" },
     { id: "R_pozJIL-pD", f: "vert", cat: "motion", dur: "0:35", en: "Location map animation", ar: "أنيميشن خريطة الموقع" },
     { id: "Rsan-hFY75K", f: "vert", cat: "motion", dur: "0:54", en: "Character animation", ar: "أنيميشن شخصية" },
     { id: "---PhiHhAnP", f: "vert", cat: "realestate", dur: "0:40", en: "Dubai project showcase", ar: "عرض مشروع في دبي" },
@@ -32,8 +29,6 @@
     { id: "W8y7UT9-s-F", f: "vert", cat: "realestate", dur: "1:01", en: "Resort aerial reel", ar: "ريل جوي لمنتجع" },
     { id: "BiZL_nWMPWC", f: "vert", cat: "realestate", dur: "0:46", en: "Pool-side living", ar: "حياة بجوار المسبح" },
     { id: "85GWAWrQm_W", f: "vert", cat: "realestate", dur: "0:37", en: "Animated master plan", ar: "ماستر بلان متحرك" },
-    { id: "7wSXUrNpyBd", f: "vert", cat: "realestate", dur: "0:30", en: "Rent your apartment", ar: "أجّر شقتك" },
-    { id: "-6dCQ7tcq5A", f: "vert", cat: "realestate", dur: "0:32", en: "Property investment tips", ar: "نصائح الاستثمار العقاري" },
     { id: "EdMKUHgL-2e", f: "vert", cat: "motion", dur: "0:23", en: "Rental yield explainer", ar: "شرح العائد الإيجاري" },
     { id: "JcYqzVIkP3L", f: "vert", cat: "realestate", dur: "0:30", en: "On-site walkthrough", ar: "جولة في الموقع" }
   ];
